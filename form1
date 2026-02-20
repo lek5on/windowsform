@@ -1,0 +1,63 @@
+using System.Windows.Forms;
+
+namespace WinFormsApp2
+{
+    public partial class Form1 : Form
+    {
+        List<User> users;
+
+        public Form1()
+        {
+            users = new List<User>();
+            InitializeComponent();
+
+            // Установка текущей даты при загрузке (dateTimePicker1)
+            dateTimePicker1.Value = DateTime.Today;
+        }
+
+        private void btnConfirm_Click(object sender, EventArgs e)
+        {
+            string text = "";
+
+            // 1. Обработка ФИО и Города
+            string fio = textFio.Text;
+            string city = City.SelectedItem?.ToString() ?? "Не указан";
+
+            // 2. Обработка пола (RadioButton)
+            if (radioButton1.Checked)
+                text += "Пол: мужской\n";
+            else if (radioButton2.Checked)
+                text += "Пол: женский\n";
+
+            // 3. Обработка спортивных секций (CheckedListBox)
+            text += "Секции: ";
+            for (int i = 0; i < checkedListBox1.CheckedItems.Count; i++)
+            {
+                text += checkedListBox1.CheckedItems[i].ToString() + (i == checkedListBox1.CheckedItems.Count - 1 ? "" : ", ");
+            }
+            text += "\n";
+
+            // 4. Добавление данных в RichTextBox
+            string resultInfo = $"ФИО: {fio}\nГород: {city}\n{text}";
+            richTextBox1.AppendText(resultInfo + "-------------------\n");
+
+            // 5. Сохранение в список объектов User
+            // В задании поле address используется для хранения города или адреса
+            User u = new User(fio, city);
+            users.Add(u);
+
+            // 6. Вывод уведомления
+            MessageBox.Show("Результаты сохранены!");
+        }
+    }
+
+    public class User
+    {
+        public string fio, address;
+        public User(string fio, string address) {
+            this.fio = fio;
+            this.address = address;
+        }
+    }
+
+}
